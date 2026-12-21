@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">DepthView KO</string>
+    <string name="press_back_again_to_exit">Press Back again to exit</string>
+
+    <!-- Tabs -->
+    <string name="tab_recent">Recent</string>
+    <string name="tab_files">Files</string>
+    <string name="tab_network">Network</string>
+    <!-- PC Link's own tab: finding a PC, and the remote for a running session. -->
+    <string name="tab_pc_mirror">PC-Mirror</string>
+
+    <!-- Player menu -->
+    <string name="menu_audio">Audio track</string>
+    <string name="menu_subtitle">Subtitles</string>
+    <string name="menu_stereo">Stereo mode</string>
+    <string name="menu_stereo_short">SBS</string>
+    <string name="menu_back">Back</string>
+    <string name="select_audio_track">Select audio track</string>
+    <string name="select_subtitle">Select subtitle</string>
+    <string name="quality">Quality</string>
+    <string name="subtitle_off">Off</string>
+    <string name="subtitle_none">No subtitles available</string>
+
+    <!-- Volume boost -->
+    <string name="volume_boost_off">Boost volume: off</string>
+    <string name="spatial_audio_on">Spatial audio: on</string>
+    <string name="spatial_audio_off">Spatial audio: off</string>
+    <string name="volume_boost_with_value">Boost volume: +%1$d dB</string>
+
+    <!-- Stereo modes -->
+    <string name="stereo_mode_normal">Stereo mode: Normal</string>
+    <string name="sbs_toggle" translatable="false">SBS</string>
+    <string name="sbs_toggle_description">Show the interface in both eyes</string>
+    <string name="stereo_mode_sbs">Stereo mode: SBS</string>
+
+    <!-- Player controls overlay -->
+    <string name="player_more">More playback options</string>
+    <string name="player_back">Back</string>
+    <string name="player_ou_to_sbs">OU➤SBS</string>
+    <string name="player_auto">Auto</string>
+    <string name="player_shift">Shift</string>
+    <string name="player_lazy3d" translatable="false">2D➤L3D</string>
+    <string name="player_rewind">Rewind 10s</string>
+    <string name="player_play_pause">Play/Pause</string>
+    <string name="player_forward">Forward 10s</string>
+    <string name="player_stop_playback">Stop Playback</string>
+
+    <!-- Remote control -->
+    <string name="remote_now_playing">Now Playing</string>
+    <string name="remote_3d_mode">3D Mode</string>
+    <string name="remote_ou_to_sbs">OU→SBS</string>
+    <string name="remote_auto">Auto</string>
+    <string name="remote_head_lock_off">3DoF off</string>
+    <string name="remote_head_lock_pinned">Pinned</string>
+    <string name="remote_head_lock_follow">Follow</string>
+    <string name="remote_recenter">Center</string>
+    <string name="remote_screen_size">Size %1$d%%</string>
+    <string name="remote_screen_smaller">Smaller screen</string>
+    <string name="remote_screen_larger">Larger screen</string>
+    <string name="remote_tilt_lock">Lying down</string>
+    <string name="remote_curved">Curved</string>
+    <string name="remote_lock_screen">Lock screen</string>
+    <string name="remote_lock_hint">Hold the lock to unlock</string>
+    <string name="remote_pocket_mode">Pocket mode</string>
+    <string name="remote_pocket_hint">Cover the top of the phone (pocket, or face down) and its screen switches off while the glasses keep playing. The power button would stop the glasses too.</string>
+    <string name="remote_shift">Shift</string>
+    <!-- Swap-eyes toggle (icon-only): its spoken name in each state. -->
+    <string name="swap_eyes_off">Swap left and right eye images (off)</string>
+    <string name="swap_eyes_on">Left and right eye images swapped (on)</string>
+    <string name="remote_lazy3d">2D→3D</string>
+    <string name="remote_lazy3d_starting">2D→3D — starting…</string>
+    <string name="remote_audio_track">Audio Track</string>
+    <string name="remote_stop_playback">Stop Playback</string>
+
+    <!-- Glasses -->
+    <string name="glasses_mode">Glasses mode</string>
+    <string name="glasses_mode_title">Glasses display mode</string>
+    <string name="glasses_mode_current">Current: %1$s — tap to switch</string>
+    <string name="glasses_mode_2d">2D %1$dHz</string>
+    <string name="glasses_mode_3d_sbs">3D SBS %1$dHz</string>
+    <!-- VITURE: plain 2D/3D (no Hz variants) -->
+    <string name="glasses_mode_2d_plain">2D</string>
+    <string name="glasses_mode_3d_plain">3D (SBS)</string>
+    <string name="glasses_disabled_while_playing">Pause playback to change glasses mode</string>
+    <string name="glasses_needs_permission">USB permission required for glasses</string>
+    <string name="glasses_not_3d_warning">Your glasses don\'t seem to be in 3D mode — the picture won\'t look right. Switch the glasses to 3D (SBS) mode.</string>
+    <string name="glasses_send_failed">Failed to switch glasses mode</string>
+    <string name="glasses_brand_unsupported">Switching glasses display mode requires the closed-source %1$s SDK, which is not bundled. Please use the glasses\' physical menu to change mode for now.</string>
+    <string name="glasses_xbx_title">3D on %1$s</string>
+    <string name="glasses_xbx_dont_show">Don\'t show again</string>
+    <string name="glasses_xbx_manual">XPlayer2 cannot switch these glasses to 3D. Use the X button on the glasses.\n\n1. To turn on 3D, press and hold X for about 1 second. A short press opens the glasses\' menu instead. The glasses start in full-width 3D (3840 × 1080), and XPlayer2 shows 3D films and Lazy 3D at full resolution.\n2. In 3D, a short press of X switches to half width, which XPlayer2 does not support (the picture looks wrong). Press X once more to return to full width.\n3. To go back to 2D, press and hold X again. 3D also turns off when you unplug the glasses.\n4. If the picture goes black after step 1, this phone cannot send 3840 × 1080. Press and hold X to return to 2D, or unplug the glasses.\n\nSound: the glasses play sound over the cable. If it comes from the phone, open \"Media output\" (or \"Audio output\") on the phone and choose \"Display device\".</string>
+    <string name="glasses_rayneo_manual">RayNeo Air switches 2D/3D on the glasses themselves: press the Volume button (left temple) and the Brightness button (right temple) at the same time. 3D turns off automatically when you disconnect.</string>
+    <string name="glasses_not_connected">No supported XR glasses detected on USB. Plug the goggles in (XREAL Air / Air 2 / Air 2 Pro / Air 2 Ultra / One / One Pro / One S) and grant USB permission when prompted.</string>
+    <string name="glasses_not_connected_companion">XPlayer2 cannot control these glasses over USB. This is normal for companion devices such as Pocket TV, where the glasses are the screen of the device. Switch 2D/3D with the buttons on the glasses. When the screen is 32:9, the interface is shown side by side for both eyes.</string>
+    <!-- Fallback dialog title when the connected glasses report no brand/model name (MainActivity) -->
+    <string name="glasses_fallback_name">Glasses</string>
+
+    <!-- PC Link: where the desktop half comes from. On the connect screen, because a phone with
+         nothing to find is a person who has not installed the server yet. -->
+    <string name="pclink_get_desktop_app">Need the desktop app? Get it at xplayer2.app/#pclink</string>
+    <!-- Lazy 3D -->
+    <string name="depth_model_confirm_data">Download the 2D→3D model (about 65 MB)? Data charges may apply.</string>
+    <string name="depth_model_download">Download</string>
+    <string name="lazy3d_downloading">Downloading 2D→3D depth model (~65 MB)…</string>
+    <string name="lazy3d_downloaded">2D→3D depth model ready</string>
+    <string name="lazy3d_download_failed">Failed to download 2D→3D depth model</string>
+    <string name="lazy3d_download_failed_host">Couldn\'t download the 3D model from %1$s — check your connection</string>
+    <!-- Lazy 3D startup outcomes: English-only by the owner's decision (2026-09-02), so translatable=false rather than a comment nobody reads -->
+    <string name="lazy3d_slow_cpu" translatable="false">2D→3D has no GPU support on this device — it may run slowly.</string>
+    <string name="lazy3d_unsupported" translatable="false">2D→3D couldn\'t load on this device.</string>
+    <string name="lazy3d_failed" translatable="false">2D→3D couldn\'t start on this device.</string>
+    <string name="lazy3d_low_memory" translatable="false">Not enough memory for 2D→3D on this device.</string>
+    <!-- Lazy 3D thermal throttling (DepthThermalGovernor) -->
+    <string name="lazy3d_thermal_reduced">2D→3D quality reduced — the device is running hot</string>
+    <string name="lazy3d_thermal_paused">2D→3D depth updates paused to cool the device down</string>
+
+    <!-- Depth model picker: TEMPORARY beta A/B dialog (PlayerActivity/RemoteControlActivity) for
+         choosing which Lazy-3D depth model to use; see dialog_depth_model.xml and DepthModelManager. -->
+    <string name="depth_model_picker_title">2D→3D — depth model</string>
+    <string name="depth_model_picker_subtitle">Beta test — pick one to compare</string>
+    <string name="depth_model_label_midas">MiDaS small — fast (current default)</string>
+    <string name="depth_model_label_v_model">V-Model — our DA-V2 distillation (beta)</string>
+
+    <!-- Network -->
+    <string name="network_enter_url">Paste URL (http, https, msf, content)</string>
+    <string name="network_open">Open</string>
+    <string name="network_add_share">Add share</string>
+    <string name="network_smb_name">Name</string>
+    <string name="network_smb_uri">SMB URI (e.g. smb://server/share)</string>
+    <string name="network_smb_user">Username (empty = guest)</string>
+    <string name="network_smb_password">Password</string>
+    <string name="network_smb_domain">Domain (optional)</string>
+    <string name="smb_login_title">Sign in to %s</string>
+    <string name="smb_open_failed">Cannot open the share: %s</string>
+    <string name="network_enter_url_error">Enter a URL first</string>
+    <string name="network_url_invalid">Invalid URL</string>
+    <string name="network_open_failed">Failed to open: %1$s</string>
+    <string name="dlna_not_found">DLNA: ContentDirectory not found</string>
+    <string name="dlna_browse_failed">DLNA browse failed: %1$s</string>
+    <string name="dlna_list_truncated">Folder is too large; showing the first entries only</string>
+
+    <!-- PC Link (PC -> glasses desktop streaming) -->
+    <string name="pclink_title">PC Link</string>
+    <string name="pclink_row_subtitle">Stream your computer\'s screen</string>
+    <string name="pclink_manual_ip_hint">PC IP address (e.g. 192.168.1.10)</string>
+    <string name="pclink_connect">Connect</string>
+    <string name="pclink_discovered_label">Discovered on your network</string>
+    <string name="pclink_refresh">Refresh</string>
+    <string name="pclink_empty">Start XPlayer Link on your computer to see it here</string>
+    <string name="pclink_connecting">Connecting…</string>
+    <string name="pclink_invalid_host">Enter a valid IP address or hostname</string>
+    <string name="pclink_error_ipv6_unsupported">IPv6 addresses aren\'t supported yet — use the IPv4 address shown in XPlayer Link</string>
+    <string name="pclink_manual_unreachable">Couldn\'t reach XPlayer Link at that address</string>
+    <string name="pclink_recentered">Screen re-centered</string>
+    <!-- The overlay's mute button: the PC's own sound, played through the glasses -->
+    <string name="pclink_audio_on">Sound: glasses</string>
+    <string name="pclink_audio_muted">Sound: computer</string>
+    <string name="pclink_ended_for_playback">PC Link disconnected</string>
+
+    <!-- The PC-Mirror tab: the way in when nothing is streaming. -->
+    <string name="pclink_find_pc">Find your PC</string>
+    <string name="pclink_add_pc">Add computer</string>
+    <string name="pclink_disconnect">Disconnect</string>
+    <string name="pclink_state_connecting">Connecting…</string>
+    <string name="pclink_state_streaming">Streaming to the glasses</string>
+    <string name="pclink_state_reconnecting">Reconnecting…</string>
+    <string name="pclink_state_failed">Disconnected</string>
+
+    <!-- The two live numbers out front, each over a minute of itself. -->
+    <string name="pclink_stat_fps">Frames</string>
+    <string name="pclink_stat_bitrate">Bitrate</string>
+
+    <!-- …and the door everything else waits behind: shut by default, remembered when opened. -->
+    <string name="pclink_stats_details">Details</string>
+    <string name="pclink_details_show">Show details</string>
+    <string name="pclink_details_hide">Hide details</string>
+    <string name="pclink_stat_latency">Network latency</string>
+    <string name="pclink_stat_format">Stream format</string>
+    <string name="pclink_stat_dropped">Dropped frames</string>
+    <string name="pclink_stat_audio_output">Audio output</string>
+    <string name="pclink_stat_audio_buffer">Audio buffer</string>
+    <string name="pclink_stat_skew">A/V skew</string>
+    <string name="pclink_stat_audio_dropouts">Audio dropouts</string>
+
+    <!-- Units. Only the number is formatted in code; the words go through here. -->
+    <string name="pclink_value_fps">%1$s fps</string>
+    <string name="pclink_value_mbps">%1$s Mbps</string>
+    <string name="pclink_value_ms">%1$s ms</string>
+    <string name="pclink_value_format">%1$s · %2$d×%3$d · %4$s</string>
+    <string name="pclink_value_audio_format">%1$d kHz · %2$d ch</string>
+    <string name="pclink_value_none">—</string>
+
+    <!-- The sound control is a route, not a mute: it says where the sound comes out. -->
+    <string name="pclink_section_audio">Sound</string>
+    <string name="pclink_audio_to_glasses">Sound — in the glasses</string>
+    <string name="pclink_audio_to_computer">Sound: on the computer</string>
+    <string name="pclink_audio_hint_glasses">The computer stays silent while you listen here</string>
+    <string name="pclink_audio_hint_computer">The sound is playing on the computer</string>
+    <string name="pclink_audio_none">This PC isn\'t sending any sound</string>
+
+    <!-- The PC-Mirror tab: the computers this phone is already paired with. -->
+    <string name="pclink_paired_label">Your computers</string>
+    <string name="pclink_paired_no_address">Address not recorded yet</string>
+    <!-- This list is the pairing store, not a discovery scan: starting XPlayer Link on a PC that
+         has never been paired cannot add a row here, so it must not be what the empty state asks
+         for (that sentence belongs to the connect screen, where discovery really runs). -->
+    <string name="pclink_paired_empty">No computers yet — tap + to add one</string>
+    <string name="pclink_paired_unreachable">Couldn\'t reach that computer. Make sure XPlayer Link is running on it.</string>
+    <string name="pclink_open_remote">Open the remote</string>
+
+    <!-- PC Link needs somewhere to put the desktop, and there is only one such place. -->
+    <string name="pclink_primary_prompt">Are the glasses the only screen on this device? PC Link will show your desktop on this screen.</string>
+    <string name="pclink_use_primary">Use this screen</string>
+    <string name="pclink_needs_glasses_title">Connect your glasses</string>
+    <string name="pclink_needs_glasses_body">PC Link puts your computer\'s screen on XR glasses. Plug them into this phone (or connect an external display) and try again.</string>
+
+    <!-- The remote itself. -->
+    <string name="pclink_recenter">Re-centre the screen</string>
+    <string name="pclink_remote_surface_hint">Drag up or down for volume\nLong-press to re-centre</string>
+
+    <!-- Driving the PC's mouse and keyboard. Both refusals name where the fix is: neither of them
+         can be fixed from this phone, and "unavailable" would send the user looking here. -->
+    <string name="pclink_section_input">Control the PC</string>
+    <string name="pclink_input_control">Mouse and keyboard</string>
+    <string name="pclink_input_absolute">Pad is the screen</string>
+    <string name="pclink_input_keyboard">Type on the PC</string>
+    <string name="pclink_input_mouse_speed">Mouse speed</string>
+    <string name="pclink_input_hint_ready">Drag to move, tap to click, two fingers to scroll</string>
+    <string name="pclink_input_hint_absolute">Tap a spot on the pad to send the cursor there</string>
+    <string name="pclink_input_hint_captured">Mouse captured — Back releases it</string>
+    <string name="pclink_input_hint_not_encrypted">This connection isn\'t encrypted, so control is off. Forget this PC and pair it again.</string>
+    <string name="pclink_input_hint_operator_off">Turn on \"allow this phone to control me\" on the PC.</string>
+    <string name="pclink_input_surface_hint">Drag to move · tap to click\nTwo fingers to scroll</string>
+
+    <!-- 3D from the remote (protocol.md 2.20): the two settings a person adjusts by eye, and a
+         reset. Shown only while the PC is converting; the figures are the ones its window shows. -->
+    <string name="pclink_section_depth">3D depth</string>
+    <string name="pclink_depth_strength">Strength</string>
+    <string name="pclink_depth_convergence">Convergence</string>
+    <string name="pclink_depth_reset">Reset to defaults</string>
+    <string name="pclink_depth_off">3D is switched off in XPlayer Link on the PC</string>
+
+    <!-- The PC's own numbers for the stream (2.21), behind the details door next to the phone's.
+         Every label says whose they are: the chip out front counts what the phone received. -->
+    <string name="pclink_stat_pc_capture">PC capture</string>
+    <string name="pclink_stat_pc_encode">PC encode</string>
+    <string name="pclink_stat_pc_encode_time">PC encode time</string>
+    <string name="pclink_stat_pc_sent">PC sent</string>
+
+    <!-- The media strip (2.19.7): the keys on a keyboard's top row, sent to the PC, which routes
+         them to whatever is playing. The buttons are icons; these are their spoken names. -->
+    <string name="pclink_media_previous">Previous track</string>
+    <string name="pclink_media_play_pause">Play or pause on the PC</string>
+    <string name="pclink_media_next">Next track</string>
+    <string name="pclink_media_volume_down">PC volume down</string>
+    <string name="pclink_media_volume_up">PC volume up</string>
+    <string name="pclink_media_mute">Mute the PC</string>
+
+    <!-- PC Link pairing: the 6-digit comparison code (SAS) and the states around it -->
+    <string name="pclink_pair_title">Pair with \"%1$s\"?</string>
+    <string name="pclink_pair_body">Make sure your PC shows the same code:</string>
+    <string name="pclink_pair_hint">If the codes differ, or no code appears on the PC, tap Cancel.</string>
+    <string name="pclink_pair_code_description">Pairing code</string>
+    <string name="pclink_pair_accept">Pair</string>
+    <string name="pclink_pairing_progress">Pairing…</string>
+    <string name="pclink_authenticating">Checking this PC…</string>
+    <string name="pclink_paired_badge">Paired</string>
+
+    <!-- Pairing outcomes -->
+    <string name="pclink_pair_cancelled">Pairing was cancelled.</string>
+    <string name="pclink_pair_failed">Pairing failed. Try again.</string>
+    <string name="pclink_pair_busy">That PC is already pairing with another device.</string>
+    <string name="pclink_pair_rate_limited">Too many attempts. Wait a moment and try again.</string>
+    <string name="pclink_pair_version">This PC needs a newer version of XPlayer.</string>
+    <string name="pclink_pair_timeout">Nobody confirmed in time. Try again.</string>
+    <string name="pclink_pair_lost">Lost the connection to that PC.</string>
+    <string name="pclink_auth_failed">Couldn\'t verify this PC. Someone may be interfering with your network, or the pairing is corrupted.</string>
+    <string name="pclink_encryption_required">This connection wasn\'t encrypted, and this PC has used encryption before. Someone may be interfering with your network, or the PC has gone back to an older version of XPlayer Link \u2014 forget the PC and pair again if you meant to.</string>
+
+    <!-- Authentication of the player\'s own streaming connection failed; shown on the video overlay -->
+    <string name="pclink_stream_auth_failed">couldn\'t verify this PC. Someone may be interfering with your network, or the pairing is corrupted.</string>
+    <string name="pclink_stream_auth_error">couldn\'t sign in to this PC. Try connecting again.</string>
+    <string name="pclink_stream_encryption_required">this connection wasn\'t encrypted, and this PC has used encryption before. Someone may be interfering with your network.</string>
+    <string name="pclink_stream_unknown_client">this PC no longer recognizes your device.</string>
+    <!-- Link dropped/retrying, appended the same way; %1$d is the retry attempt number and %1$s
+         the raw disconnect reason (not user-facing prose — a protocol code or exception message). -->
+    <string name="pclink_stream_reconnecting">reconnecting (%1$d)</string>
+    <string name="pclink_stream_disconnected">disconnected: %1$s</string>
+
+    <!-- The PC forgot us: re-pairing must always be an explicit choice, never automatic -->
+    <string name="pclink_repair_title">Pair again?</string>
+    <string name="pclink_repair_body">This PC no longer recognizes your device. Pair again?</string>
+    <string name="pclink_repair_accept">Pair again</string>
+
+    <!-- PC-initiated pairing (reverse discovery) -->
+    <string name="pclink_invite_title">\"%1$s\" wants to pair</string>
+    <string name="pclink_invite_accept">Connect</string>
+    <string name="pclink_invite_ignore">Ignore</string>
+
+    <!-- Forgetting a pairing (long-press a PC in the list) -->
+    <string name="pclink_forget_title">Forget \"%1$s\"?</string>
+    <string name="pclink_forget_body">This PC will need to pair again, with a new code, the next time you connect.</string>
+    <string name="pclink_forget">Forget this PC</string>
+    <string name="pclink_forgotten">Forgot \"%1$s\"</string>
+
+    <!-- Common -->
+    <string name="common_add">Add</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="recent_deleted">Deleted</string>
+    <string name="recent_delete_confirm">Remove from recents?</string>
+    <string name="undo">Undo</string>
+    <string name="stop">Stop</string>
+
+    <!-- Errors / status -->
+    <string name="error_invalid_input">Check your input</string>
+    <string name="loading_stream">Loading video…</string>
+    <string name="stream_extraction_failed">Failed to extract video stream</string>
+    <string name="file_unavailable">File unavailable. Please reselect it.</string>
+    <string name="file_open_failed">Failed to open file: %1$s</string>
+
+    <!-- Playback notification -->
+    <string name="playback_channel_name">Playback</string>
+    <string name="playback_channel_description">Playback notification for external display</string>
+    <string name="playing_on_external_display">Playing on external display</string>
+
+    <!-- Files fragment -->
+    <string name="file_picker_unavailable">The system file picker is unavailable. Open a video from a file manager or go to Network.</string>
+    <string name="file_picker_open">Open Video</string>
+
+    <!-- Recent fragment -->
+    <string name="recent_empty">Recent: empty</string>
+    <string name="source_type">Source type</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_audio_track_title">Audio Track</string>
+
+    <!-- DLNA list items -->
+    <string name="dlna_up_subtitle">Up</string>
+    <string name="dlna_folder_subtitle">Folder</string>
+    <!-- Fallback row title when a DLNA device advertises no friendly name (NetworkAdapter) -->
+    <string name="dlna_device_fallback">DLNA Device</string>
+
+    <!-- Recent subtitle -->
+    <string name="recent_position_prefix">Position: </string>
+
+    <!-- Hughey VK 3D-films shortcut (Network tab) -->
+    <string name="network_hughey">Hughey</string>
+    <string name="network_hughey_added">Hughey source added</string>
+    <string name="vk_club_empty">No videos found</string>
+    <string name="vk_club_boosty">Hughey on Boosty</string>
+    <string name="vk_club_search_hint">Search by title</string>
+
+    <!-- Remote redesign section captions -->
+    <string name="remote_now_playing_label">Now playing</string>
+    <string name="remote_section_display">Display</string>
+    <string name="remote_section_audio">Audio &amp; subtitles</string>
+    <!-- Touchpad idle hint. Three short lines: glanceable through the goggles' passthrough. -->
+    <string name="remote_touchpad_hint">Tap — play / pause\nSwipe ⇆ — ±10 s\nSwipe ⇅ — volume\nScreen dims by itself — touch to wake</string>
+    <string name="remote_page_handle_desc">Swipe or tap to switch between buttons and touchpad</string>
+    <string name="remote_button_page_hint">Tap — play / pause\nSwipe or double-tap ⇆ — ±10 s</string>
+
+    <!-- Yandex Disk public-link browser -->
+    <string name="yadisk_title">Yandex Disk</string>
+    <string name="yadisk_empty">No videos here</string>
+    <string name="yadisk_error">Couldn\'t open this Yandex Disk link</string>
+    <string name="yadisk_folder">Folder</string>
+
+    <!-- Mail.ru Cloud public-link browser -->
+    <string name="mailru_title">Mail.ru Cloud</string>
+    <string name="mailru_empty">No videos here</string>
+    <string name="mailru_error">Couldn\'t open this Mail.ru Cloud link</string>
+
+    <!-- XREAL One glasses control (Glasses tab) -->
+    <string name="tab_glasses">Glasses</string>
+    <string name="xreal_connected">Connected</string>
+    <string name="xreal_screen_mode">Screen mode</string>
+    <string name="xreal_screen_mode_hint">3D shows both eyes on one 3840×1080 screen. Choose 2D for ordinary video.</string>
+    <string name="xreal_brightness">Brightness</string>
+    <string name="xreal_brightness_value">%1$d / %2$d</string>
+    <string name="xreal_dimmer">Dimming</string>
+    <string name="xreal_dimmer_lightest">Lowest</string>
+    <string name="xreal_dimmer_middle">Medium</string>
+    <string name="xreal_dimmer_dimmest">Highest</string>
+    <string name="xreal_last_value_note">The glasses do not report their brightness or dimming. The last value set in this app is shown.</string>
+    <string name="xreal_id_label">ID: %1$s</string>
+    <string name="xreal_command_failed">The glasses did not accept the command. Try again.</string>
+    <string name="xreal_detail_hd">1080p · %1$d Hz</string>
+    <string name="xreal_detail_sbs">3840×1080 · %1$d Hz</string>
+    <string name="files_hint">Pick a video stored on this phone.</string>
+</resources>

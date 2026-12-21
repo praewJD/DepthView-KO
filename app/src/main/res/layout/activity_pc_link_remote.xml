@@ -1,0 +1,757 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PC Link's remote, built to the same plan as activity_remote_control.xml so the two are
+     visibly one object with different buttons on it:
+
+       * a compact header naming what is on the glasses (there, the film; here, the PC);
+       * one big card taking the free height, which is BOTH the readout and the eyes-free gesture
+         surface — where the film remote puts a touchpad, a desktop puts the two numbers that
+         answer "is this working right now";
+       * the controls card below it, in the same tonal rows;
+       * Stop, centred below the settings.
+
+     There is no transport row and no seekbar: a desktop has no timeline. -->
+<com.teleteh.xplayer2.ui.fold.FoldRemoteLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/foldRemoteRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/rc_bg"
+    android:fitsSystemWindows="true">
+
+    <!-- Header: app mark + the PC's name (the one the pairing exchange proved). -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="8dp">
+
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@mipmap/ic_launcher"
+            android:layout_marginEnd="10dp"
+            android:contentDescription="@null" />
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/rc_on_surface"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="@string/pclink_title" />
+    </LinearLayout>
+
+    <!-- The surface: the live numbers, and the gestures for someone who cannot see the phone.
+         Drag up/down is volume, a long-press re-centres the desktop. -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="10dp"
+        app:cardBackgroundColor="@color/rc_card"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/rc_outline"
+        app:strokeWidth="1dp">
+
+        <FrameLayout
+            android:id="@+id/surface"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tvLinkState"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/rc_secondary"
+                    android:textSize="13sp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:text="@string/pclink_state_connecting" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:baselineAligned="false"
+                    android:layout_marginTop="14dp">
+
+                    <include
+                        android:id="@+id/chipFps"
+                        layout="@layout/view_pclink_stat_chip"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="8dp" />
+
+                    <include
+                        android:id="@+id/chipBitrate"
+                        layout="@layout/view_pclink_stat_chip"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- What the surface responds to, faintly, at the bottom — same place and weight as
+                 the film remote's touchpad hint. -->
+            <TextView
+                android:id="@+id/tvSurfaceHint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="10dp"
+                android:gravity="center"
+                android:text="@string/pclink_remote_surface_hint"
+                android:textColor="@color/rc_secondary"
+                android:textSize="13sp"
+                android:alpha="0.65"
+                android:lineSpacingExtra="6dp" />
+
+            <!-- Big last-action feedback (volume %, the re-centre mark), fades out on its own.
+                 One line, centred across the card: at 40sp bold anything longer than a mark or a
+                 percentage is wider than the card and would wrap into a ragged two-line slab over
+                 the sparklines. Kept structurally impossible rather than left to the callers. -->
+            <TextView
+                android:id="@+id/tvSurfaceFeedback"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textColor="@color/rc_on_surface"
+                android:textSize="40sp"
+                android:textStyle="bold"
+                android:alpha="0" />
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- The media strip (protocol.md 2.19.7): the keys on a keyboard's top row, sent to the PC,
+         whose operating system routes them to whatever is playing — a film pauses, a game ignores
+         them. One slim card directly under the pad, where a hand reaches for it while watching;
+         gone entirely unless the PC granted input AND said it speaks these keys, so against an
+         older server, or a session without input, the remote is exactly what it was. -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/boxMedia"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="10dp"
+        android:visibility="gone"
+        app:cardBackgroundColor="@color/rc_card"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/rc_outline"
+        app:strokeWidth="1dp">
+
+        <com.teleteh.xplayer2.ui.fold.RemoteActionRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
+
+            <ImageButton
+                android:id="@+id/btnMediaPrevious"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_media_previous"
+                android:tint="@color/rc_on_surface"
+                android:scaleType="centerInside"
+                android:contentDescription="@string/pclink_media_previous" />
+
+            <ImageButton
+                android:id="@+id/btnMediaPlayPause"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_media_play_pause_24"
+                android:tint="?attr/colorPrimary"
+                android:scaleType="centerInside"
+                android:contentDescription="@string/pclink_media_play_pause" />
+
+            <ImageButton
+                android:id="@+id/btnMediaNext"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@android:drawable/ic_media_next"
+                android:tint="@color/rc_on_surface"
+                android:scaleType="centerInside"
+                android:contentDescription="@string/pclink_media_next" />
+
+            <ImageButton
+                android:id="@+id/btnMediaVolumeDown"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_volume_down_24"
+                android:tint="@color/rc_on_surface"
+                android:scaleType="centerInside"
+                android:contentDescription="@string/pclink_media_volume_down" />
+
+            <ImageButton
+                android:id="@+id/btnMediaVolumeUp"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_volume_up_24"
+                android:tint="@color/rc_on_surface"
+                android:scaleType="centerInside"
+                android:contentDescription="@string/pclink_media_volume_up" />
+
+            <ImageButton
+                android:id="@+id/btnMediaMute"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_volume_mute_24"
+                android:tint="@color/rc_on_surface"
+                android:scaleType="centerInside"
+                android:contentDescription="@string/pclink_media_mute" />
+        </com.teleteh.xplayer2.ui.fold.RemoteActionRow>
+    </com.google.android.material.card.MaterialCardView>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="14dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                app:cardBackgroundColor="@color/rc_card"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/rc_outline"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:text="@string/remote_section_display"
+                        android:textAppearance="@style/TextAppearance.XPlayer.Section" />
+
+                    <!-- Gyro yaw drifts over a long session; this is the one-tap fix, and the
+                         long-press on the surface above is the same thing without looking. -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnRecenter"
+                        style="@style/Widget.XPlayer.RemoteRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:text="@string/pclink_recenter"
+                        app:icon="@drawable/ic_recenter_24" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@color/rc_outline" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:text="@string/pclink_section_audio"
+                        android:textAppearance="@style/TextAppearance.XPlayer.Section" />
+
+                    <!-- Not a mute: it says where the PC's sound is going, and both ends of the
+                         choice are visible at once — the icon is the destination it is going to
+                         now, the switch is the affordance for changing it. The row is the tap
+                         target; the switch itself is not clickable, so a tap anywhere on the row
+                         does the same thing and there is no dead strip between them. -->
+                    <LinearLayout
+                        android:id="@+id/btnAudioRoute"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="52dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        android:background="@drawable/rc_row_background"
+                        android:foreground="@drawable/tv_focus_ring"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:id="@+id/ivAudioRoute"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:importantForAccessibility="no"
+                            app:tint="?attr/colorPrimary"
+                            android:src="@drawable/ic_glasses" />
+
+                        <TextView
+                            android:id="@+id/tvAudioRoute"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="4dp"
+                            android:textColor="@color/rc_on_surface"
+                            android:textSize="15sp"
+                            android:text="@string/pclink_audio_to_glasses" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/swAudioRoute"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:importantForAccessibility="no"
+                            android:text=""
+                            android:textOn=""
+                            android:textOff=""
+                            app:showText="false" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvAudioHint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="@color/rc_secondary"
+                        android:textSize="12sp" />
+
+                    <!-- Driving the PC's mouse and keyboard (protocol.md 2.19). The whole block is
+                         gone unless the session has an answer about input, and the answer is not
+                         always yes: input rides only inside the sealed control channel, and the
+                         PC's operator has a switch of their own. Both refusals name where the fix
+                         is, because neither of them can be fixed from here. -->
+                    <LinearLayout
+                        android:id="@+id/boxInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="12dp"
+                            android:layout_marginBottom="10dp"
+                            android:background="@color/rc_outline" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="6dp"
+                            android:text="@string/pclink_section_input"
+                            android:textAppearance="@style/TextAppearance.XPlayer.Section" />
+
+                        <!-- Same shape as the audio row above: the row is the tap target and the
+                             switch inside it is only the affordance, never clickable on its own. -->
+                        <LinearLayout
+                            android:id="@+id/btnInputControl"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="52dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp"
+                            android:background="@drawable/rc_row_background"
+                            android:foreground="@drawable/tv_focus_ring"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <ImageView
+                                android:id="@+id/ivInputControl"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:importantForAccessibility="no"
+                                app:tint="?attr/colorPrimary"
+                                android:src="@drawable/ic_pclink_24" />
+
+                            <TextView
+                                android:id="@+id/tvInputControl"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginStart="4dp"
+                                android:textColor="@color/rc_on_surface"
+                                android:textSize="15sp"
+                                android:text="@string/pclink_input_control" />
+
+                            <com.google.android.material.materialswitch.MaterialSwitch
+                                android:id="@+id/swInputControl"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:clickable="false"
+                                android:focusable="false"
+                                android:importantForAccessibility="no"
+                                android:text=""
+                                android:textOn=""
+                                android:textOff=""
+                                app:showText="false" />
+                        </LinearLayout>
+
+                        <!-- Only while control is on: the pad stops being a relative touchpad and
+                             becomes the desktop itself, aspect-corrected, so a tap in its corner
+                             puts the cursor in the matching corner of the PC. -->
+                        <LinearLayout
+                            android:id="@+id/btnInputAbsolute"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="52dp"
+                            android:layout_marginTop="6dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp"
+                            android:background="@drawable/rc_row_background"
+                            android:foreground="@drawable/tv_focus_ring"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:visibility="gone">
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:importantForAccessibility="no"
+                                app:tint="?attr/colorPrimary"
+                                android:src="@drawable/ic_recenter_24" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginStart="4dp"
+                                android:textColor="@color/rc_on_surface"
+                                android:textSize="15sp"
+                                android:text="@string/pclink_input_absolute" />
+
+                            <com.google.android.material.materialswitch.MaterialSwitch
+                                android:id="@+id/swInputAbsolute"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:clickable="false"
+                                android:focusable="false"
+                                android:importantForAccessibility="no"
+                                android:text=""
+                                android:textOn=""
+                                android:textOff=""
+                                app:showText="false" />
+                        </LinearLayout>
+
+                        <!-- The IME path (2.19.4's "s"): the only way to type a character no key
+                             position produces. Hidden until control is on, because a keyboard that
+                             types into nothing is worse than no keyboard. -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnInputKeyboard"
+                            style="@style/Widget.XPlayer.RemoteRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:layout_marginTop="6dp"
+                            android:text="@string/pclink_input_keyboard"
+                            android:visibility="gone"
+                            app:icon="@drawable/ic_pclink_24" />
+
+                        <!-- Only while control is on and a real mouse is attached: how far the
+                             cursor goes for a movement of the mouse. A captured mouse sends raw
+                             counts, and how many it sends depends on the mouse. -->
+                        <LinearLayout
+                            android:id="@+id/boxMouseSpeed"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:paddingStart="4dp"
+                                android:paddingEnd="4dp"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:maxLines="1"
+                                    android:ellipsize="end"
+                                    android:textColor="@color/rc_on_surface"
+                                    android:textSize="15sp"
+                                    android:text="@string/pclink_input_mouse_speed" />
+
+                                <TextView
+                                    android:id="@+id/tvMouseSpeedValue"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:textColor="@color/rc_secondary"
+                                    android:textSize="14sp" />
+                            </LinearLayout>
+
+                            <SeekBar
+                                android:id="@+id/sbMouseSpeed"
+                                android:minHeight="48dp"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:contentDescription="@string/pclink_input_mouse_speed"
+                                android:progressTint="?attr/colorPrimary"
+                                android:thumbTint="?attr/colorPrimary" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvInputHint"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:textColor="@color/rc_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <!-- 3D from the remote (protocol.md 2.20): the two settings a person can only
+                         judge by eye, reachable while the picture is in front of the eyes instead
+                         of in a window on a screen they cannot see. Gone — not a pixel — until the
+                         PC says it is converting: a PC in 2D, or one built before this section,
+                         never shows it. The sliders are drawn from the ranges the PC sends, never
+                         from constants, and the PC's own answer is what moves them. When the
+                         operator switched 3D off in the window, one quiet line says so, because
+                         that is the one refusal a user would otherwise go looking for here. -->
+                    <LinearLayout
+                        android:id="@+id/boxDepth"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="12dp"
+                            android:layout_marginBottom="10dp"
+                            android:background="@color/rc_outline" />
+
+                        <TextView
+                            android:id="@+id/tvDepthOff"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/rc_secondary"
+                            android:textSize="12sp"
+                            android:visibility="gone"
+                            android:text="@string/pclink_depth_off" />
+
+                        <LinearLayout
+                            android:id="@+id/boxDepthSliders"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="2dp"
+                                android:text="@string/pclink_section_depth"
+                                android:textAppearance="@style/TextAppearance.XPlayer.Section" />
+
+                            <!-- Each slider: its name on the left, the same figure the desktop
+                                 window shows on the right, and the bar under both — the film
+                                 remote's seekbar, in the same accent. -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:paddingStart="4dp"
+                                android:paddingEnd="4dp"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:maxLines="1"
+                                    android:ellipsize="end"
+                                    android:textColor="@color/rc_on_surface"
+                                    android:textSize="15sp"
+                                    android:text="@string/pclink_depth_strength" />
+
+                                <TextView
+                                    android:id="@+id/tvDepthStrengthValue"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:textColor="@color/rc_secondary"
+                                    android:textSize="14sp"
+                                    android:text="@string/pclink_value_none" />
+                            </LinearLayout>
+
+                            <SeekBar
+                                android:minHeight="48dp"
+                                android:id="@+id/sbDepthStrength"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:contentDescription="@string/pclink_depth_strength"
+                                android:progressTint="?attr/colorPrimary"
+                                android:thumbTint="?attr/colorPrimary" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:paddingStart="4dp"
+                                android:paddingEnd="4dp"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:maxLines="1"
+                                    android:ellipsize="end"
+                                    android:textColor="@color/rc_on_surface"
+                                    android:textSize="15sp"
+                                    android:text="@string/pclink_depth_convergence" />
+
+                                <TextView
+                                    android:id="@+id/tvDepthConvergenceValue"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="12dp"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:textColor="@color/rc_secondary"
+                                    android:textSize="14sp"
+                                    android:text="@string/pclink_value_none" />
+                            </LinearLayout>
+
+                            <SeekBar
+                                android:minHeight="48dp"
+                                android:id="@+id/sbDepthConvergence"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:contentDescription="@string/pclink_depth_convergence"
+                                android:progressTint="?attr/colorPrimary"
+                                android:thumbTint="?attr/colorPrimary" />
+
+                            <!-- Enabled only while the PC's values differ from its defaults: the
+                                 PC says which, in every `depth`, and answers the tap with another. -->
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnDepthReset"
+                                style="@style/Widget.XPlayer.RemoteRow"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="48dp"
+                                android:layout_marginTop="6dp"
+                                android:enabled="false"
+                                android:text="@string/pclink_depth_reset"
+                                app:icon="@drawable/ic_refresh_24" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="2dp"
+                        android:background="@color/rc_outline" />
+
+                    <!-- The door: everything that answers "why isn't it working". Shut by default
+                         and remembered, because whoever opens it is debugging something that
+                         outlasts one session. -->
+                    <LinearLayout
+                        android:id="@+id/rowDetails"
+                        android:foreground="@drawable/tv_focus_ring"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:minHeight="48dp"
+                        android:background="?attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/pclink_stats_details"
+                            android:textColor="@color/rc_on_surface"
+                            android:textSize="15sp" />
+
+                        <ImageView
+                            android:id="@+id/ivDetailsChevron"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:importantForAccessibility="no"
+                            android:tint="@color/rc_secondary"
+                            android:src="@drawable/ic_chevron_down_24" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/boxDetails"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStop"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:layout_gravity="center_horizontal"
+                android:text="@string/pclink_disconnect"
+                android:textAllCaps="false"
+                android:textColor="@color/rc_danger"
+                app:icon="@drawable/ic_stop"
+                app:iconTint="@color/rc_danger"
+                app:iconGravity="textStart"
+                app:strokeColor="@color/rc_danger" />
+        </LinearLayout>
+    </ScrollView>
+</com.teleteh.xplayer2.ui.fold.FoldRemoteLayout>

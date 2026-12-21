@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Android TV / Leanback support: declare optional features so we appear in the Play Store on TVs -->
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+    <!-- The VITURE SDK's manifest marks camera as required; force it optional so the app still
+         installs on cameraless devices (e.g. the Amlogic TV box). -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false"
+        tools:replace="android:required" />
+
+    <!-- XR glasses USB host access (e.g., XREAL Air) — optional. -->
+    <uses-feature
+        android:name="android.hardware.usb.host"
+        android:required="false" />
+
+    <supports-screens
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Android 17+: local network access (PC Link, DLNA/SSDP, SMB, LAN links). Enforced on real
+         Android 17 devices even at targetSdk 36 (seen on a Galaxy S23 Ultra), so MainActivity
+         requests it at runtime on SDK 37 and above. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
+    <!-- Lets FilesFragment see which activity would take the video picker intent: Android TV
+         images without DocumentsUI route it to a stub that only shows a toast. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.OPEN_DOCUMENT" />
+            <category android:name="android.intent.category.OPENABLE" />
+            <data android:mimeType="video/*" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".XPlayerApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/ko_release_icon"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ko_release_icon"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.XPlayer2"
+        android:usesCleartextTraffic="true"
+        android:largeHeap="true"
+        android:localeConfig="@xml/locales_config"
+        tools:replace="android:theme">
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"
+            android:screenOrientation="nosensor"
+            android:exported="true"
+            android:banner="@drawable/tv_banner"
+            android:resizeableActivity="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+            <!-- Auto-launch / surface MainActivity when XR glasses are connected over USB. This
+                 also grants the app USB permission (as the chosen handler), which is what lets
+                 the 2D/3D mode command reach the glasses on connect. -->
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/usb_glasses_filter" />
+        </activity>
+        <activity
+            android:name=".player.PlayerActivity"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="fullUser"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|density"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true"
+            android:theme="@style/Theme.XPlayer2.Fullscreen">
+            <!-- Handle opening media from file managers and other apps -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:mimeType="video/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:mimeType="audio/*" />
+            </intent-filter>
+            <!-- HLS playlists (some file managers use these specific MIME types) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:mimeType="application/x-mpegURL" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:mimeType="application/vnd.apple.mpegurl" />
+            </intent-filter>
+            <!-- Catch http/https HLS links by URL extension when MIME type is missing -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:scheme="http"
+                    android:sspPattern=".*\\.m3u8(\?.*)?" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:scheme="https"
+                    android:sspPattern=".*\\.m3u8(\?.*)?" />
+            </intent-filter>
+            <!-- Same, but allow unknown MIME via */* -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:mimeType="*/*" />
+                <data
+                    android:scheme="http"
+                    android:sspPattern=".*\\.m3u8(\?.*)?" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:mimeType="*/*" />
+                <data
+                    android:scheme="https"
+                    android:sspPattern=".*\\.m3u8(\?.*)?" />
+            </intent-filter>
+            <!-- Some apps send VIEW with application/octet-stream or text/plain -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:mimeType="application/octet-stream" />
+                <data
+                    android:scheme="http"
+                    android:sspPattern=".*\\.m3u8(\?.*)?" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:mimeType="application/octet-stream" />
+                <data
+                    android:scheme="https"
+                    android:sspPattern=".*\\.m3u8(\?.*)?" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:mimeType="text/plain" />
+                <data
+                    android:scheme="http"
+                    android:sspPattern=".*\\.m3u8(\?.*)?" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:mimeType="text/plain" />
+                <data
+                    android:scheme="https"
+                    android:sspPattern=".*\\.m3u8(\?.*)?" />
+            </intent-filter>
+
+            <!-- Selective: common direct video links over HTTP/HTTPS (no MIME required) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:scheme="http"
+                    android:sspPattern=".*\\.(mp4|MP4)(\?.*)?" />
+                <data
+                    android:scheme="http"
+                    android:sspPattern=".*\\.(mkv|MKV)(\?.*)?" />
+                <data
+                    android:scheme="http"
+                    android:sspPattern=".*\\.(avi|AVI)(\?.*)?" />
+                <data
+                    android:scheme="http"
+                    android:sspPattern=".*\\.(mov|MOV)(\?.*)?" />
+                <data
+                    android:scheme="http"
+                    android:sspPattern=".*\\.(webm|WEBM)(\?.*)?" />
+                <data
+                    android:scheme="http"
+                    android:sspPattern=".*\\.(ts|TS)(\?.*)?" />
+                <data
+                    android:scheme="http"
+                    android:sspPattern=".*\\.(m4v|M4V)(\?.*)?" />
+                <data
+                    android:scheme="http"
+                    android:sspPattern=".*\\.(flv|FLV)(\?.*)?" />
+                <data
+                    android:scheme="http"
+                    android:sspPattern=".*\\.(mpg|MPG)(\?.*)?" />
+                <data
+                    android:scheme="http"
+                    android:sspPattern=".*\\.(mpeg|MPEG)(\?.*)?" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:scheme="https"
+                    android:sspPattern=".*\\.(mp4|MP4)(\?.*)?" />
+                <data
+                    android:scheme="https"
+                    android:sspPattern=".*\\.(mkv|MKV)(\?.*)?" />
+                <data
+                    android:scheme="https"
+                    android:sspPattern=".*\\.(avi|AVI)(\?.*)?" />
+                <data
+                    android:scheme="https"
+                    android:sspPattern=".*\\.(mov|MOV)(\?.*)?" />
+                <data
+                    android:scheme="https"
+                    android:sspPattern=".*\\.(webm|WEBM)(\?.*)?" />
+                <data
+                    android:scheme="https"
+                    android:sspPattern=".*\\.(ts|TS)(\?.*)?" />
+                <data
+                    android:scheme="https"
+                    android:sspPattern=".*\\.(m4v|M4V)(\?.*)?" />
+                <data
+                    android:scheme="https"
+                    android:sspPattern=".*\\.(flv|FLV)(\?.*)?" />
+                <data
+                    android:scheme="https"
+                    android:sspPattern=".*\\.(mpg|MPG)(\?.*)?" />
+                <data
+                    android:scheme="https"
+                    android:sspPattern=".*\\.(mpeg|MPEG)(\?.*)?" />
+            </intent-filter>
+
+            <!-- Aggressive: appear for nearly any http/https link regardless of MIME/type -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="http" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="https" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+
+            <!-- Support Share intents with links/text pointing to media -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/uri-list" />
+            </intent-filter>
+            <!-- Share an actual media file (Gallery / Files / Photos use SEND + video|audio/*
+                 with EXTRA_STREAM; loadFromIntent already reads EXTRA_STREAM). -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="audio/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+            <!-- Allow file:// scheme in addition to content:// -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="file" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="file" />
+                <data android:mimeType="audio/*" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".player.RemoteControlActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.XPlayer2" />
+
+        <!-- PC Link's own remote, brought up where the film player brings up its one. Same
+             adaptive-and-singleTop shape: it is a thing you hold, and a second copy of it must
+             not stack up behind the first. -->
+        <activity
+            android:name=".ui.pclink.PcLinkRemoteActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.XPlayer2" />
+
+        <activity
+            android:name=".ui.VkClubActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"
+            android:screenOrientation="nosensor"
+            android:exported="false"
+            android:theme="@style/Theme.XPlayer2" />
+        <activity
+            android:name=".ui.YaDiskActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"
+            android:screenOrientation="nosensor"
+            android:exported="false"
+            android:theme="@style/Theme.XPlayer2" />
+        <activity
+            android:name=".ui.MailCloudActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"
+            android:screenOrientation="nosensor"
+            android:exported="false"
+            android:theme="@style/Theme.XPlayer2" />
+        <activity
+            android:name=".ui.network.PcConnectActivity"
+            android:screenOrientation="nosensor"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/Theme.XPlayer2" />
+
+        <service
+            android:name=".player.PlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+    </application>
+
+</manifest>

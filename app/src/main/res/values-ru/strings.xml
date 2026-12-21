@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="press_back_again_to_exit">Нажмите «Назад» ещё раз для выхода</string>
+
+    <!-- Tabs -->
+    <string name="tab_recent">Недавние</string>
+    <string name="tab_files">Файлы</string>
+    <string name="tab_network">Сеть</string>
+    <!-- Отдельная вкладка PC Link: поиск компьютера и пульт для запущенной сессии. -->
+    <string name="tab_pc_mirror">PC-Mirror</string>
+
+    <!-- Player menu -->
+    <string name="menu_audio">Аудиодорожка</string>
+    <string name="menu_subtitle">Субтитры</string>
+    <string name="menu_stereo">Режим стерео</string>
+    <string name="menu_stereo_short">SBS</string>
+    <string name="menu_back">Назад</string>
+    <string name="select_audio_track">Выбрать аудиодорожку</string>
+    <string name="select_subtitle">Выбрать субтитры</string>
+    <string name="quality">Качество</string>
+    <string name="subtitle_off">Выкл</string>
+    <string name="subtitle_none">Субтитры недоступны</string>
+
+    <!-- Volume boost -->
+    <string name="volume_boost_off">Усиление: выкл</string>
+    <string name="spatial_audio_on">Объёмный звук: вкл</string>
+    <string name="spatial_audio_off">Объёмный звук: выкл</string>
+    <string name="volume_boost_with_value">Усиление: +%1$d дБ</string>
+
+    <!-- Stereo modes -->
+    <string name="stereo_mode_normal">Режим: нормальный</string>
+    <string name="sbs_toggle_description">Показывать интерфейс для обоих глаз</string>
+    <string name="stereo_mode_sbs">Режим: SBS</string>
+
+    <!-- Player controls overlay -->
+    <string name="player_more">Ещё настройки воспроизведения</string>
+    <string name="player_back">Назад</string>
+    <string name="player_ou_to_sbs">OU➤SBS</string>
+    <string name="player_auto">Авто</string>
+    <string name="player_shift">Сдвиг</string>
+    <string name="player_rewind">Назад 10с</string>
+    <string name="player_play_pause">Пауза/Воспроизведение</string>
+    <string name="player_forward">Вперёд 10с</string>
+    <string name="player_stop_playback">Остановить</string>
+
+    <!-- Remote control -->
+    <string name="remote_now_playing">Воспроизводится</string>
+    <string name="remote_3d_mode">3D режим</string>
+    <string name="remote_ou_to_sbs">OU→SBS</string>
+    <string name="remote_auto">Авто</string>
+    <string name="remote_head_lock_off">3DoF выкл</string>
+    <string name="remote_head_lock_pinned">Закреплён</string>
+    <string name="remote_head_lock_follow">Следует</string>
+    <string name="remote_recenter">Центр</string>
+    <string name="remote_screen_size">Размер %1$d%%</string>
+    <string name="remote_screen_smaller">Уменьшить экран</string>
+    <string name="remote_screen_larger">Увеличить экран</string>
+    <string name="remote_tilt_lock">Лёжа</string>
+    <string name="remote_curved">Изогнутый</string>
+    <string name="remote_lock_screen">Заблокировать экран</string>
+    <string name="remote_lock_hint">Удерживайте замок, чтобы разблокировать</string>
+    <string name="remote_pocket_mode">Режим «в кармане»</string>
+    <string name="remote_pocket_hint">Закройте верх телефона (в кармане или экраном вниз) — его экран погаснет, а очки продолжат показывать. Кнопка питания выключит и очки.</string>
+    <string name="remote_shift">Сдвиг</string>
+    <string name="swap_eyes_off">Поменять местами изображения для левого и правого глаза (выкл.)</string>
+    <string name="swap_eyes_on">Изображения для левого и правого глаза поменяны местами (вкл.)</string>
+    <string name="remote_lazy3d">2D→3D</string>
+    <string name="remote_lazy3d_starting">2D→3D — запуск…</string>
+    <string name="remote_audio_track">Аудиодорожка</string>
+    <string name="remote_stop_playback">Остановить</string>
+
+    <!-- Glasses -->
+    <string name="glasses_mode">Режим очков</string>
+    <string name="glasses_mode_title">Режим отображения очков</string>
+    <string name="glasses_mode_current">Сейчас: %1$s — нажмите для смены</string>
+    <string name="glasses_mode_2d">2D %1$d Гц</string>
+    <string name="glasses_mode_3d_sbs">3D SBS %1$d Гц</string>
+    <!-- VITURE: обычные 2D/3D без вариантов по герцовке -->
+    <string name="glasses_mode_2d_plain">2D</string>
+    <string name="glasses_mode_3d_plain">3D (SBS)</string>
+    <string name="glasses_disabled_while_playing">Поставьте на паузу для смены режима очков</string>
+    <string name="glasses_needs_permission">Требуется разрешение USB для очков</string>
+    <string name="glasses_not_3d_warning">Кажется, очки не в 3D-режиме — ничего не получится. Переключите очки в 3D-режим.</string>
+    <string name="glasses_send_failed">Не удалось переключить режим очков</string>
+    <string name="glasses_brand_unsupported">Смена режима очков требует проприетарного SDK %1$s, который не включён в поставку. Используйте физическое меню очков.</string>
+    <string name="glasses_xbx_title">3D на очках %1$s</string>
+    <string name="glasses_xbx_dont_show">Больше не показывать</string>
+    <string name="glasses_xbx_manual">XPlayer2 не может включить 3D на этих очках. Используйте кнопку X на очках.\n\n1. Чтобы включить 3D, нажмите и удерживайте X около 1 секунды. Короткое нажатие открывает меню очков. Очки включают 3D полной ширины (3840 × 1080), и XPlayer2 показывает 3D-фильмы и Lazy 3D в полном разрешении.\n2. В режиме 3D короткое нажатие X включает половинную ширину, которую XPlayer2 не поддерживает (картинка искажается). Нажмите X коротко ещё раз, чтобы вернуть полную ширину.\n3. Чтобы вернуться в 2D, снова нажмите и удерживайте X. 3D также выключается, когда вы отключаете очки.\n4. Если после шага 1 экран стал чёрным, этот телефон не выводит 3840 × 1080. Удерживайте X, чтобы вернуться в 2D, или отключите очки.\n\nЗвук: очки выводят звук по кабелю. Если звук идёт из телефона, откройте на телефоне «Вывод медиа» (или «Аудиовыход») и выберите «Устройство отображения».</string>
+    <string name="glasses_rayneo_manual">RayNeo Air переключает 2D/3D на самих очках: одновременно нажмите кнопку громкости (левая дужка) и кнопку яркости (правая дужка). При отключении 3D выключается автоматически.</string>
+    <string name="glasses_not_connected">Поддерживаемые XR-очки не обнаружены. Подключите очки (XREAL Air / Air 2 / Air 2 Pro / Air 2 Ultra / One / One Pro / One S) и разрешите доступ USB.</string>
+    <string name="glasses_not_connected_companion">XPlayer2 не может управлять этими очками по USB. Для устройств-компаньонов, например Pocket TV, где очки служат экраном самого устройства, это нормально. Переключайте 2D/3D кнопками на очках. Если экран 32:9, интерфейс показывается рядом для обоих глаз.</string>
+    <!-- Заголовок диалога, когда подключённые очки не сообщают марку/модель (MainActivity) -->
+    <string name="glasses_fallback_name">Очки</string>
+
+    <!-- Lazy 3D -->
+    <string name="depth_model_confirm_data">Скачать модель 2D→3D (около 65 МБ)? Оператор может взимать плату за трафик.</string>
+    <string name="depth_model_download">Скачать</string>
+    <string name="lazy3d_downloading">Загрузка модели 2D→3D (~65 МБ)…</string>
+    <string name="lazy3d_downloaded">Модель 2D→3D готова</string>
+    <string name="lazy3d_download_failed">Не удалось загрузить модель 2D→3D</string>
+    <string name="lazy3d_download_failed_host">Не удалось скачать модель 3D с %1$s — проверьте соединение</string>
+    <!-- Lazy 3D: причины, по которым не удалось запуститься -->
+    <string name="lazy3d_thermal_reduced">Качество 2D→3D снижено — устройство нагрелось</string>
+    <string name="lazy3d_thermal_paused">Обновление глубины 2D→3D приостановлено, чтобы устройство остыло</string>
+
+    <!-- Depth model picker: TEMPORARY бета A/B-диалог выбора модели глубины Lazy 3D -->
+    <string name="depth_model_picker_title">2D→3D — модель глубины</string>
+    <string name="depth_model_picker_subtitle">Бета-тест — выберите один вариант, чтобы сравнить</string>
+    <string name="depth_model_label_midas">MiDaS small — быстрая (по умолчанию)</string>
+    <string name="depth_model_label_v_model">V-Model — наша дистилляция DA-V2 (бета)</string>
+
+    <!-- Network -->
+    <string name="network_enter_url">Вставьте ссылку (http, https, msf, content)</string>
+    <string name="network_open">Открыть</string>
+    <string name="network_add_share">Добавить шару</string>
+    <string name="network_smb_name">Имя</string>
+    <string name="network_smb_uri">SMB URI (например smb://server/share)</string>
+    <string name="network_smb_user">Логин (пусто = гость)</string>
+    <string name="network_smb_password">Пароль</string>
+    <string name="network_smb_domain">Домен (необязательно)</string>
+    <string name="smb_login_title">Вход на %s</string>
+    <string name="smb_open_failed">Не удалось открыть шару: %s</string>
+    <string name="network_enter_url_error">Введите ссылку</string>
+    <string name="network_url_invalid">Некорректная ссылка</string>
+    <string name="network_open_failed">Не удалось открыть: %1$s</string>
+    <string name="dlna_not_found">DLNA: ContentDirectory не найден</string>
+    <string name="dlna_browse_failed">Ошибка DLNA browse: %1$s</string>
+    <string name="dlna_list_truncated">Папка слишком большая, показаны только первые записи</string>
+
+    <!-- PC Link (стриминг рабочего стола ПК в очки) -->
+    <string name="pclink_title">PC Link</string>
+    <string name="pclink_row_subtitle">Трансляция экрана компьютера</string>
+    <string name="pclink_manual_ip_hint">IP-адрес ПК (например, 192.168.1.10)</string>
+    <string name="pclink_connect">Подключить</string>
+    <string name="pclink_discovered_label">Найдено в сети</string>
+    <string name="pclink_refresh">Обновить</string>
+    <string name="pclink_empty">Запустите XPlayer Link на компьютере, чтобы он появился здесь</string>
+    <string name="pclink_connecting">Подключение…</string>
+    <string name="pclink_invalid_host">Введите корректный IP-адрес или имя хоста</string>
+    <string name="pclink_error_ipv6_unsupported">Адреса IPv6 пока не поддерживаются — используйте адрес IPv4, показанный в XPlayer Link</string>
+    <string name="pclink_manual_unreachable">Не удалось найти XPlayer Link по этому адресу</string>
+    <string name="pclink_recentered">Экран отцентрирован</string>
+    <!-- Кнопка звука на оверлее: звук компьютера, который играют очки -->
+    <string name="pclink_audio_on">Звук: очки</string>
+    <string name="pclink_audio_muted">Звук: компьютер</string>
+    <string name="pclink_ended_for_playback">PC Link отключён</string>
+
+    <!-- Вкладка PC-Mirror: вход, когда ничего не транслируется. -->
+    <string name="pclink_find_pc">Найти компьютер</string>
+    <string name="pclink_add_pc">Добавить компьютер</string>
+    <string name="pclink_disconnect">Отключиться</string>
+    <string name="pclink_state_connecting">Подключение…</string>
+    <string name="pclink_state_streaming">Трансляция в очки</string>
+    <string name="pclink_state_reconnecting">Переподключение…</string>
+    <string name="pclink_state_failed">Отключено</string>
+
+    <!-- Два живых числа впереди, под каждым — минута его самого. -->
+    <string name="pclink_stat_fps">Кадры</string>
+    <string name="pclink_stat_bitrate">Битрейт</string>
+
+    <!-- …и дверь, за которой ждёт всё остальное: закрыта по умолчанию, состояние запоминается. -->
+    <string name="pclink_stats_details">Подробности</string>
+    <string name="pclink_details_show">Показать подробности</string>
+    <string name="pclink_details_hide">Скрыть подробности</string>
+    <string name="pclink_stat_latency">Задержка сети</string>
+    <string name="pclink_stat_format">Формат потока</string>
+    <string name="pclink_stat_dropped">Пропущено кадров</string>
+    <string name="pclink_stat_audio_output">Вывод звука</string>
+    <string name="pclink_stat_audio_buffer">Буфер звука</string>
+    <string name="pclink_stat_skew">Рассинхрон звука</string>
+    <string name="pclink_stat_audio_dropouts">Пропуски звука</string>
+
+    <!-- Единицы. В коде форматируется только число, слова идут отсюда. -->
+    <string name="pclink_value_fps">%1$s кадр/с</string>
+    <string name="pclink_value_mbps">%1$s Мбит/с</string>
+    <string name="pclink_value_ms">%1$s мс</string>
+    <string name="pclink_value_format">%1$s · %2$d×%3$d · %4$s</string>
+    <string name="pclink_value_audio_format">%1$d кГц · %2$d кан.</string>
+    <string name="pclink_value_none">—</string>
+
+    <!-- Звук — это маршрут, а не «выключить»: переключатель говорит, откуда идёт звук. -->
+    <string name="pclink_section_audio">Звук</string>
+    <string name="pclink_audio_to_glasses">Звук — в очках</string>
+    <string name="pclink_audio_to_computer">Звук — на компьютере</string>
+    <string name="pclink_audio_hint_glasses">Компьютер молчит, пока вы слушаете здесь</string>
+    <string name="pclink_audio_hint_computer">Звук играет на компьютере</string>
+    <string name="pclink_audio_none">Этот компьютер не передаёт звук</string>
+
+    <!-- Вкладка PC-Mirror: компьютеры, с которыми телефон уже сопряжён. -->
+    <string name="pclink_paired_label">Ваши компьютеры</string>
+    <string name="pclink_paired_no_address">Адрес ещё не записан</string>
+    <!-- Здесь список сопряжений, а не поиск в сети: запуск XPlayer Link на новом компьютере строку
+         сюда не добавит — этой фразе место на экране поиска. -->
+    <string name="pclink_paired_empty">Пока нет компьютеров — нажмите +, чтобы добавить</string>
+    <string name="pclink_paired_unreachable">Не удалось связаться с этим компьютером. Проверьте, запущен ли на нём XPlayer Link.</string>
+    <string name="pclink_open_remote">Открыть пульт</string>
+
+    <!-- Рабочий стол нужно куда-то показывать, и место для этого ровно одно. -->
+    <string name="pclink_primary_prompt">Очки — единственный экран устройства? PC Link покажет на нём рабочий стол компьютера.</string>
+    <string name="pclink_use_primary">Использовать экран</string>
+    <string name="pclink_needs_glasses_title">Подключите очки</string>
+    <string name="pclink_needs_glasses_body">PC Link показывает экран компьютера в XR-очках. Подключите их к телефону (или подключите внешний дисплей) и попробуйте снова.</string>
+
+    <!-- Сам пульт. -->
+    <string name="pclink_recenter">Отцентрировать экран</string>
+    <string name="pclink_remote_surface_hint">Проведите вверх или вниз — громкость\nДолгое нажатие — отцентрировать</string>
+
+    <!-- Управление мышью и клавиатурой компьютера. Оба отказа говорят, где чинить: с телефона не
+         чинится ни один, а «недоступно» отправило бы искать причину здесь. -->
+    <string name="pclink_section_input">Управление компьютером</string>
+    <string name="pclink_input_control">Мышь и клавиатура</string>
+    <string name="pclink_input_absolute">Панель — это экран</string>
+    <string name="pclink_input_keyboard">Печатать на компьютере</string>
+    <string name="pclink_input_mouse_speed">Скорость мыши</string>
+    <string name="pclink_input_hint_ready">Ведите — курсор, касание — щелчок, два пальца — прокрутка</string>
+    <string name="pclink_input_hint_absolute">Коснитесь точки на панели — курсор встанет туда</string>
+    <string name="pclink_input_hint_captured">Мышь захвачена — «Назад» отпускает</string>
+    <string name="pclink_input_hint_not_encrypted">Соединение без шифрования, управление выключено. Забудьте этот ПК и подключите заново.</string>
+    <string name="pclink_input_hint_operator_off">Включите на компьютере «разрешить этому телефону управлять».</string>
+    <string name="pclink_input_surface_hint">Ведите — курсор · касание — щелчок\nДва пальца — прокрутка</string>
+
+    <!-- 3D с пульта (protocol.md 2.20): две настройки, которые подбирают на глаз, и сброс. -->
+    <string name="pclink_section_depth">3D-глубина</string>
+    <string name="pclink_depth_strength">Сила 3D-эффекта</string>
+    <string name="pclink_depth_convergence">Положение экрана</string>
+    <string name="pclink_depth_reset">Вернуть по умолчанию</string>
+    <string name="pclink_depth_off">3D выключено в XPlayer Link на компьютере</string>
+
+    <!-- Собственные цифры компьютера (2.21) — за дверцей «Подробности», рядом с цифрами телефона. -->
+    <string name="pclink_stat_pc_capture">ПК: захват</string>
+    <string name="pclink_stat_pc_encode">ПК: кодирование</string>
+    <string name="pclink_stat_pc_encode_time">ПК: время кодирования</string>
+    <string name="pclink_stat_pc_sent">ПК: отправлено</string>
+
+    <!-- Медиакнопки (2.19.7): клавиши верхнего ряда клавиатуры, отправленные компьютеру. Названия для
+         экранного диктора; сами кнопки — значки. -->
+    <string name="pclink_media_previous">Предыдущий трек</string>
+    <string name="pclink_media_play_pause">Пауза или воспроизведение на компьютере</string>
+    <string name="pclink_media_next">Следующий трек</string>
+    <string name="pclink_media_volume_down">Тише на компьютере</string>
+    <string name="pclink_media_volume_up">Громче на компьютере</string>
+    <string name="pclink_media_mute">Выключить звук на компьютере</string>
+
+    <!-- Сопряжение PC Link: код из 6 цифр и всё вокруг него -->
+    <string name="pclink_pair_title">Подключить «%1$s»?</string>
+    <string name="pclink_pair_body">Убедитесь, что на компьютере показан такой же код:</string>
+    <string name="pclink_pair_hint">Если коды не совпадают или на компьютере нет кода — нажмите «Отмена».</string>
+    <string name="pclink_pair_code_description">Код сопряжения</string>
+    <string name="pclink_pair_accept">Подключить</string>
+    <string name="pclink_pairing_progress">Сопряжение…</string>
+    <string name="pclink_authenticating">Проверка компьютера…</string>
+    <string name="pclink_paired_badge">Сопряжён</string>
+
+    <!-- Результаты сопряжения -->
+    <string name="pclink_pair_cancelled">Сопряжение отменено.</string>
+    <string name="pclink_pair_failed">Не удалось выполнить сопряжение. Попробуйте ещё раз.</string>
+    <string name="pclink_pair_busy">Этот компьютер уже подключается к другому устройству.</string>
+    <string name="pclink_pair_rate_limited">Слишком много попыток. Подождите немного и повторите.</string>
+    <string name="pclink_pair_version">Для этого компьютера нужна более новая версия XPlayer.</string>
+    <string name="pclink_pair_timeout">Никто не подтвердил вовремя. Попробуйте ещё раз.</string>
+    <string name="pclink_pair_lost">Связь с компьютером потеряна.</string>
+    <string name="pclink_auth_failed">Не удалось проверить подлинность компьютера. Возможно вмешательство в сеть или повреждено сопряжение.</string>
+    <string name="pclink_encryption_required">Соединение оказалось незашифрованным, хотя раньше этот компьютер шифровал. Возможно вмешательство в сеть \u2014 или на компьютере откатили XPlayer Link до старой версии: тогда удалите сопряжение и выполните его заново.</string>
+
+    <!-- Не удалось аутентифицировать соединение самого плеера; показывается поверх видео -->
+    <string name="pclink_stream_auth_failed">не удалось проверить подлинность компьютера. Возможно вмешательство в сеть или повреждено сопряжение.</string>
+    <string name="pclink_stream_auth_error">не удалось пройти проверку на этом компьютере. Попробуйте подключиться заново.</string>
+    <string name="pclink_stream_encryption_required">соединение оказалось незашифрованным, хотя раньше этот компьютер шифровал. Возможно вмешательство в сеть.</string>
+    <string name="pclink_stream_unknown_client">компьютер больше не узнаёт это устройство.</string>
+    <string name="pclink_stream_reconnecting">переподключение (%1$d)</string>
+    <string name="pclink_stream_disconnected">отключено: %1$s</string>
+
+    <!-- Компьютер нас забыл: повторное сопряжение только по явному выбору -->
+    <string name="pclink_repair_title">Сопрячь заново?</string>
+    <string name="pclink_repair_body">Компьютер больше не узнаёт это устройство. Выполнить сопряжение заново?</string>
+    <string name="pclink_repair_accept">Сопрячь заново</string>
+
+    <!-- Сопряжение по инициативе компьютера (обратное обнаружение) -->
+    <string name="pclink_invite_title">«%1$s» предлагает подключение</string>
+    <string name="pclink_invite_accept">Подключить</string>
+    <string name="pclink_invite_ignore">Игнорировать</string>
+
+    <!-- Забыть сопряжение (долгое нажатие на компьютер в списке) -->
+    <string name="pclink_forget_title">Забыть «%1$s»?</string>
+    <string name="pclink_forget_body">Телефону потребуется новое сопряжение с новым кодом при следующем подключении.</string>
+    <string name="pclink_forget">Забыть этот компьютер</string>
+    <string name="pclink_forgotten">Компьютер «%1$s» забыт</string>
+
+    <!-- Common -->
+    <string name="common_add">Добавить</string>
+    <string name="common_cancel">Отмена</string>
+    <string name="delete">Удалить</string>
+    <string name="stop">Стоп</string>
+
+    <!-- Errors / status -->
+    <string name="error_invalid_input">Проверьте данные</string>
+    <string name="loading_stream">Загрузка видео…</string>
+    <string name="stream_extraction_failed">Не удалось извлечь видео-поток</string>
+    <string name="file_unavailable">Файл недоступен. Выберите его заново.</string>
+    <string name="file_open_failed">Не удалось открыть файл: %1$s</string>
+
+    <!-- Playback notification -->
+    <string name="playback_channel_name">Воспроизведение</string>
+    <string name="playback_channel_description">Уведомление о воспроизведении на внешнем дисплее</string>
+    <string name="playing_on_external_display">Воспроизведение на внешнем дисплее</string>
+
+    <!-- Files fragment -->
+    <string name="file_picker_unavailable">Системный выбор файлов недоступен. Откройте видео из файлового менеджера или перейдите на вкладку «Сеть».</string>
+    <string name="file_picker_open">Открыть видео</string>
+
+    <!-- Recent fragment -->
+    <string name="recent_empty">Недавние: пока пусто</string>
+    <string name="source_type">Тип источника</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_audio_track_title">Аудиодорожка</string>
+
+    <!-- DLNA list items -->
+    <string name="dlna_up_subtitle">Вверх</string>
+    <string name="dlna_folder_subtitle">Папка</string>
+    <string name="dlna_device_fallback">DLNA-устройство</string>
+
+    <!-- Recent subtitle -->
+    <string name="recent_position_prefix">Позиция: </string>
+    <string name="recent_deleted">Удалено</string>
+    <string name="recent_delete_confirm">Убрать из недавних?</string>
+    <string name="undo">Отменить</string>
+
+    <!-- Ярлык клуба 3D-фильмов Hughey во ВКонтакте (вкладка «Сеть») -->
+    <string name="network_hughey">Hughey</string>
+    <string name="network_hughey_added">Источник Hughey добавлен</string>
+    <string name="vk_club_empty">Видео не найдено</string>
+    <string name="vk_club_boosty">Hughey на Boosty</string>
+    <string name="vk_club_search_hint">Поиск по названию</string>
+
+    <!-- Remote redesign section captions -->
+    <string name="remote_now_playing_label">Сейчас играет</string>
+    <string name="remote_section_display">Изображение</string>
+    <string name="remote_section_audio">Звук и субтитры</string>
+    <string name="remote_touchpad_hint">Тап — пауза / плей\nСвайп ⇆ — ±10 с\nСвайп ⇅ — громкость\nЭкран гаснет сам — коснитесь, чтобы разбудить</string>
+    <string name="remote_page_handle_desc">Свайп или тап — переключить кнопки/тачпад</string>
+    <string name="remote_button_page_hint">Тап — пауза / плей\nСвайп или двойной тап ⇆ — ±10 с</string>
+
+    <!-- Yandex Disk public-link browser -->
+    <string name="yadisk_title">Яндекс Диск</string>
+    <string name="yadisk_empty">Здесь нет видео</string>
+    <string name="yadisk_error">Не удалось открыть ссылку Яндекс Диска</string>
+    <string name="yadisk_folder">Папка</string>
+
+    <!-- Mail.ru Cloud public-link browser -->
+    <string name="mailru_title">Облако Mail.ru</string>
+    <string name="mailru_empty">Здесь нет видео</string>
+    <string name="mailru_error">Не удалось открыть ссылку Облака Mail.ru</string>
+    <string name="pclink_get_desktop_app">Нужна программа для компьютера? Скачайте на xplayer2.app/#pclink</string>
+
+    <!-- XREAL One glasses control (Glasses tab) -->
+    <string name="tab_glasses">Очки</string>
+    <string name="xreal_connected">Подключено</string>
+    <string name="xreal_screen_mode">Режим экрана</string>
+    <string name="xreal_screen_mode_hint">3D показывает оба глаза на одном экране 3840×1080. Для обычного видео выберите 2D.</string>
+    <string name="xreal_brightness">Яркость</string>
+    <string name="xreal_brightness_value">%1$d / %2$d</string>
+    <string name="xreal_dimmer">Затемнение</string>
+    <string name="xreal_dimmer_lightest">Минимум</string>
+    <string name="xreal_dimmer_middle">Средний</string>
+    <string name="xreal_dimmer_dimmest">Максимум</string>
+    <string name="xreal_last_value_note">Очки не сообщают яркость и затемнение. Показано последнее значение, заданное в этом приложении.</string>
+    <string name="xreal_id_label">Идентификатор: %1$s</string>
+    <string name="xreal_command_failed">Очки не приняли команду. Попробуйте ещё раз.</string>
+    <string name="xreal_detail_hd">1080p · %1$d Гц</string>
+    <string name="xreal_detail_sbs">3840×1080 · %1$d Гц</string>
+    <string name="files_hint">Выберите видео, сохранённое на этом телефоне.</string>
+</resources>
